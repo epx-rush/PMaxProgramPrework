@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process Mapping Pre-Work · Onboarding PMax</title>
+<meta name="description" content="Pre-work for the Onboarding PMax process-mapping workshop: Program Interviewing, PST, Academy Bay and the first 30 days in production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== CONFIG: paste your Apps Script web app URL in the <script> CONFIG below ===== */
+  :root{
+    --bg:#0B0B0B; --surface:#151515; --surface-2:#1E1E1E; --border:#2C2C2C;
+    --text:#F4F4F4; --muted:#A6A6A6; --red:#D7141A; --red-bright:#FF4A50; --red-tint:rgba(215,20,26,.14);
+    --ok:#3FB950; --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.5}
+  a{color:var(--red-bright)}
+  .topbar{background:#000;border-bottom:3px solid var(--red)}
+  .topbar-inner{max-width:880px;margin:0 auto;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+  .brand-mark{width:12px;height:28px;background:var(--red);border-radius:2px}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.6px;text-transform:uppercase}
+  .due{font-size:13px;color:var(--muted);text-align:right}
+  .due b{color:var(--text)}
+  main{max-width:880px;margin:0 auto;padding:28px 16px 64px}
+  h1{font-size:28px;line-height:1.2;margin:0 0 8px}
+  h1 .accent{color:var(--red-bright)}
+  .lead{color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .pick{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:border-color .15s, transform .15s}
+  .pick:hover,.pick:focus-visible{border-color:var(--red);transform:translateY(-2px);outline:none}
+  .pick h2{margin:0 0 6px;font-size:20px}
+  .pick p{margin:0 0 14px;color:var(--muted);font-size:14px}
+  .pick .go{color:var(--red-bright);font-weight:600;font-size:14px}
+  .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--red-bright);background:var(--red-tint);border:1px solid rgba(215,20,26,.4);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+  .about{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:0 0 24px}
+  .about h2{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--red-bright);margin:0 0 8px}
+  .about h2 + p{margin-top:0}
+  .about h2:not(:first-child){margin-top:16px}
+  .about p{margin:0 0 10px;color:#DADADA;max-width:72ch}
+  .about p:last-child{margin-bottom:0}
+  .about b{color:var(--red-bright)}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+  .facts li{background:#000;border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--muted);min-width:0}
+  .facts b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+  .rules{background:var(--surface);border:1px solid var(--border);border-left:none;border-radius:var(--radius);padding:16px 18px;margin:0 0 24px;position:relative;overflow:hidden}
+  .rules::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--red)}
+  .rules ul{margin:6px 0 0;padding-left:20px}
+  .rules li{margin:2px 0;color:#DADADA;font-size:14px}
+  .rules strong{color:var(--text)}
+  fieldset{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:18px;margin:0 0 16px}
+  legend{padding:0 6px;font-weight:700;font-size:15px}
+  legend .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;margin-right:8px}
+  .hint{color:var(--muted);font-size:13px;margin:-2px 0 10px}
+  label{display:block;font-size:14px;font-weight:500;margin:0 0 6px}
+  .req::after{content:" *";color:var(--red-bright)}
+  input[type=text],textarea,select{width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font:inherit;font-size:15px}
+  textarea{min-height:72px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px var(--red-tint)}
+  input:disabled{opacity:.45}
+  .row{display:grid;gap:12px;margin-bottom:12px}
+  .row.two{grid-template-columns:1fr 1fr}
+  .grid-table{display:grid;gap:8px}
+  .grid-head{display:grid;gap:8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .gt-3{grid-template-columns:44px 1fr 1fr}
+  .gt-4{grid-template-columns:1.2fr 1.2fr 1fr .8fr}
+  .gt-step{grid-template-columns:44px 1.6fr 1fr}
+  .gt-2{grid-template-columns:1.6fr 1fr}
+  .gt-ms{grid-template-columns:1.4fr .8fr .8fr}
+  .gt-data{grid-template-columns:1fr 1.3fr 1fr}
+  .stage-label{display:flex;align-items:center;background:#000;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;font-weight:600}
+  .sub{font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--red-bright);margin:16px 0 8px;font-weight:600}
+  .sub:first-of-type{margin-top:0}
+  .rank{display:grid;place-items:center;background:#000;border:1px solid var(--border);border-radius:8px;font-weight:700;color:var(--red-bright)}
+  .explain{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin:0 0 14px;font-size:14px;color:#DADADA}
+  .explain p{margin:0 0 8px}
+  .explain b{color:var(--text)}
+  .example{border-top:1px dashed var(--border);margin-top:10px;padding-top:10px;display:grid;gap:6px}
+  .ex-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .ex-row{display:grid;grid-template-columns:28px 1fr 1fr;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+  .ex-row .rank{height:24px;font-size:12px}
+  @media (max-width:640px){.ex-row{grid-template-columns:28px 1fr}.ex-row span:last-child{grid-column:2}}
+  .counter{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
+  .counter.over{color:var(--red-bright);font-weight:600}
+  .checks{display:grid;gap:8px}
+  .check{display:flex;align-items:flex-start;gap:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;cursor:pointer}
+  .check:has(input:checked){border-color:var(--red);background:var(--red-tint)}
+  .check input[type=checkbox]{accent-color:var(--red);width:18px;height:18px;margin-top:2px;flex:none}
+  .check .grow{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+  .check .why{width:100%}
+  .check .why{display:none}
+  .check:has(input:checked) .why{display:block}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{position:relative}
+  .pill input{position:absolute;opacity:0;inset:0}
+  .pill span{display:inline-block;padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface-2);font-size:14px;cursor:pointer}
+  .pill input:checked + span{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+  .pill input:focus-visible + span{box-shadow:0 0 0 3px var(--red-tint)}
+  .parking{border-style:dashed}
+  .actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .btn{appearance:none;border:none;border-radius:8px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer}
+  .btn-primary{background:var(--red);color:#fff}
+  .btn-primary:hover{background:#B81116}
+  .btn-primary:disabled{opacity:.6;cursor:wait}
+  .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+  .err{color:var(--red-bright);font-size:13px;margin-top:6px;display:none}
+  .invalid{border-color:var(--red-bright)!important}
+  .banner{border-radius:var(--radius);padding:14px 16px;margin:0 0 16px;font-size:14px;display:none}
+  .banner.error{display:block;background:var(--red-tint);border:1px solid var(--red)}
+  .done{text-align:center;padding:48px 16px}
+  .done .tick{width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin:0 auto 16px}
+  .back{display:inline-block;margin-bottom:16px;color:var(--muted);text-decoration:none;font-size:14px}
+  .back:hover{color:var(--text)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  [hidden]{display:none!important}
+  footer{max-width:880px;margin:0 auto;padding:0 16px 32px;color:#6E6E6E;font-size:12px}
+  @media (max-width:640px){
+    h1{font-size:23px}
+    .row.two{grid-template-columns:1fr}
+    .gt-4{grid-template-columns:1fr 1fr}
+    .grid-head.gt-4{display:none}
+    .gt-step{grid-template-columns:36px 1fr}
+    .gt-step .who{grid-column:2}
+    .grid-head.gt-step{display:none}
+    .gt-ms,.gt-data{grid-template-columns:1fr}
+    .grid-head.gt-ms,.grid-head.gt-data{display:none}
+    .due{display:none}
+  }
+
+  body:not([data-size=small]) .size-only.small,body:not([data-size=big]) .size-only.big{display:none!important}
+  .add{appearance:none;background:transparent;border:1px dashed var(--border);color:var(--red-bright);border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;margin:8px 0 6px}
+  .add:hover{border-color:var(--red)}
+  .pill span.invalid{border-color:var(--red-bright)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>
+      <div>Onboarding PMax Project<small>Process Mapping Pre-Work · Phase 1</small></div>
+    </div>
+    <div class="due">Due <b class="js-due"></b><br>Workshop: <span class="js-session"></span></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ FORM ============ -->
+  <section id="view-form">
+    <h1>Process mapping pre-work: <span class="accent">how your program onboards</span> new TMs</h1>
+    <p class="lead"><span class="js-time">About 10–15 minutes</span> · due <span class="js-due"></span></p>
+
+    <section class="about" aria-label="About this form">
+      <p><b>The project:</b> We're building one dashboard that tracks how new hires do at every stage of onboarding, from recruitment to 30 days in production, so we can spot problems early using data instead of anecdotes.</p>
+      <p><b>The purpose of this form:</b> Every program does things a little differently. Your answers let us map the common flow before the workshop, so the session can focus on where programs differ.</p>
+    </section>
+
+    <div class="rules">
+      <strong>How to answer</strong>
+      <ul>
+        <li>Answer for <strong>one program</strong>. If you cover more than one, submit once per program.</li>
+        <li>Keep it <strong>short</strong>: a line each is enough. Rough answers are fine.</li>
+        <li>Don't know an answer, or it doesn't apply? <strong>Leave it blank</strong>. That's useful to know too.</li>
+        <li>Ideas about causes or fixes go in the <strong>Parking lot</strong> at the end, for Phase 2.</li>
+      </ul>
+    </div>
+    <div class="banner" id="form-banner" role="alert"></div>
+
+    <form id="form-program" novalidate data-sheet="program">
+      <div class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <fieldset>
+        <legend>About you and your program</legend>
+        <div class="row two">
+          <div><label class="req" for="p-name">Name</label><input type="text" id="p-name" name="name" required autocomplete="name"></div>
+          <div><label class="req" for="p-role">Role</label><input type="text" id="p-role" name="role" required></div>
+        </div>
+        <div class="row two">
+          <div><label class="req" for="p-program">Program</label><input type="text" id="p-program" name="program" required placeholder="e.g. T-Mobile"></div>
+          <div><label for="p-site">Site(s)</label><input type="text" id="p-site" name="sites" placeholder="e.g. Cebu, Manila"></div>
+        </div>
+        <label class="req">Program size (TMs in production today)</label>
+        <div class="pills" role="radiogroup" aria-label="Program size" id="size-pills">
+          <label class="pill"><input type="radio" name="program_size" value="Small (under 100 TMs)" data-size="small" required><span>Small · under 100 TMs</span></label>
+          <label class="pill"><input type="radio" name="program_size" value="Big (100+ TMs)" data-size="big"><span>Big · 100 or more TMs</span></label>
+        </div>
+        <p class="hint" style="margin:10px 0 0">The rest of the form adjusts to your program's size.</p>
+
+        <div class="size-only big" style="margin-top:14px">
+          <div class="row two">
+            <div><label for="p-class">Typical class size</label><input type="text" id="p-class" name="class_size" placeholder="e.g. 25 TMs"></div>
+            <div><label for="p-freq">How often classes start</label><input type="text" id="p-freq" name="class_frequency" placeholder="e.g. every 2 weeks"></div>
+          </div>
+        </div>
+        <div class="size-only small" style="margin-top:14px">
+          <div class="row two">
+            <div><label for="p-hires">New hires in a typical month</label><input type="text" id="p-hires" name="hires_per_month" placeholder="e.g. 3–5"></div>
+            <div><label for="p-batch">Do they start as a class or one at a time?</label><input type="text" id="p-batch" name="start_pattern" placeholder="e.g. one at a time, as needed"></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <div id="rest" hidden>
+
+      <fieldset>
+        <legend><span class="num">1</span>Program Interviewing &amp; TM Selection</legend>
+        <p class="sub">Your steps</p>
+        <p class="hint">From receiving GCT endorsements to selecting a TM. The first 2 are required.</p>
+        <div class="grid-head gt-step"><span>Step</span><span>What happens</span><span>Who does it</span></div>
+        <div class="grid-table" id="int-steps"></div>
+        <button type="button" class="add" data-add="step">+ Add a step</button>
+
+        <p class="sub">Program assessments or simulations</p>
+        <p class="hint">Any tests your program gives before selecting someone. Leave blank if none.</p>
+        <div class="grid-head gt-2"><span>Assessment</span><span>Pass mark</span></div>
+        <div class="grid-table" id="int-assess"></div>
+        <button type="button" class="add" data-add="assess">+ Add an assessment</button>
+
+        <p class="sub">Selection</p>
+        <div class="row">
+          <div><label for="p-int-decide">Who makes the final selection decision?</label><input type="text" id="p-int-decide" name="int_decider"></div>
+          <div><label for="p-int-reject">Most common reasons for not selecting someone</label><input type="text" id="p-int-reject" name="int_reject_reasons"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="num">2</span>Product Specific Training (PST)</legend>
+        <div class="size-only small">
+          <label class="check" for="p-pst-informal" style="margin-bottom:12px"><input type="checkbox" id="p-pst-informal" name="pst_informal" value="PST is informal / on-the-job"><span class="grow">Our PST is informal or on-the-job (no set curriculum or tests)</span></label>
+        </div>
+        <div class="row two">
+          <div><label class="req" for="p-pst-len">How long is PST?</label><input type="text" id="p-pst-len" name="pst_length" required placeholder="e.g. 3 weeks"></div>
+          <div><label for="p-pst-decide">Who decides graduate, extend or release?</label><input type="text" id="p-pst-decide" name="pst_decider"></div>
+        </div>
+        <div id="pst-formal">
+          <p class="sub">Graduation criteria</p>
+          <p class="hint">Each test or criterion a TM must pass to graduate. The first is required.</p>
+          <div class="grid-head gt-2"><span>Test or criterion</span><span>Passing score</span></div>
+          <div class="grid-table" id="pst-criteria"></div>
+          <button type="button" class="add" data-add="criterion">+ Add a criterion</button>
+        </div>
+        <div id="pst-informal-how" hidden>
+          <div class="row"><div><label for="p-pst-ready">How do you decide a TM is ready?</label><input type="text" id="p-pst-ready" name="pst_ready_how" placeholder="e.g. trainer sign-off after shadowing"></div></div>
+        </div>
+
+        <p class="sub">If a TM doesn't pass</p>
+        <p class="hint">Tick all that apply.</p>
+        <div class="pills" role="group" aria-label="If a TM doesn't pass PST">
+          <label class="pill"><input type="checkbox" name="pst_if_fail" value="Extension"><span>Extension</span></label>
+          <label class="pill"><input type="checkbox" name="pst_if_fail" value="Retake"><span>Retake</span></label>
+          <label class="pill"><input type="checkbox" name="pst_if_fail" value="Released"><span>Released</span></label>
+          <label class="pill"><input type="checkbox" name="pst_if_fail" value="Moved to another program"><span>Moved to another program</span></label>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div><label for="p-pst-ext">How many extensions or retakes are allowed?</label><input type="text" id="p-pst-ext" name="pst_max_extensions"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="num">3</span>Academy Bay</legend>
+        <label class="check" for="p-ab-none" style="margin-bottom:12px"><input type="checkbox" id="p-ab-none" name="ab_none" value="No separate Academy Bay"><span class="grow">We don't have a separate Academy Bay. TMs go straight to production after PST.</span></label>
+        <div id="ab-fields">
+          <div class="row">
+            <div><label for="p-ab-len">How long do TMs usually stay in Academy Bay?</label><input type="text" id="p-ab-len" name="ab_length" placeholder="e.g. 30 days"></div>
+          </div>
+          <p class="sub">Milestones to graduate to production</p>
+          <p class="hint">Example: NPS at 85% of production standard by day 30.</p>
+          <div class="grid-head gt-ms"><span>Milestone or KPM</span><span>Target</span><span>By when</span></div>
+          <div class="grid-table" id="ab-milestones"></div>
+          <button type="button" class="add" data-add="milestone">+ Add a milestone</button>
+          <div class="row" style="margin-top:12px">
+            <div><label for="p-ab-miss">What happens if a TM misses a milestone?</label><input type="text" id="p-ab-miss" name="ab_if_missed"></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="num">4</span>First 30 days in production</legend>
+        <p class="sub">KPMs tracked for new TMs</p>
+        <div class="grid-head gt-2"><span>KPM</span><span>Target</span></div>
+        <div class="grid-table" id="prod-kpms"></div>
+        <button type="button" class="add" data-add="kpm">+ Add a KPM</button>
+        <div class="row" style="margin-top:12px">
+          <div><label for="p-prod-support">Any extra support in this period?</label><input type="text" id="p-prod-support" name="prod_support" placeholder="e.g. buddy, closer coaching, ramp-up targets"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="num">5</span>Where the data lives</legend>
+        <label class="check size-only small" for="p-one-tracker" style="margin-bottom:12px"><input type="checkbox" id="p-one-tracker" name="data_one_tracker" value="All in one tracker"><span class="grow">It's all in one tracker or file</span></label>
+        <div id="one-tracker-fields" hidden>
+          <div class="row two">
+            <div><label for="p-ot-where">Which tracker or file?</label><input type="text" id="p-ot-where" name="data_all_where" placeholder="e.g. Program tracker in Google Sheets"></div>
+            <div><label for="p-ot-who">Who keeps it?</label><input type="text" id="p-ot-who" name="data_all_owner"></div>
+          </div>
+        </div>
+        <div id="data-table">
+          <p class="hint">For each one, where it's recorded (system, tracker or report) and who keeps it.</p>
+          <div class="grid-head gt-data"><span>Data</span><span>Where it's recorded</span><span>Who owns it</span></div>
+          <div class="grid-table" id="data-rows"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="num">6</span>Anything else?</legend>
+        <div class="size-only big">
+          <div class="row"><div><label for="p-differ">Does any of this differ by site, LOB or client? How?</label><input type="text" id="p-differ" name="differs_by"></div></div>
+        </div>
+        <label for="p-else">Anything we should know before the workshop? (optional)</label>
+        <textarea id="p-else" name="anything_else" rows="2"></textarea>
+      </fieldset>
+
+      <fieldset class="parking">
+        <legend>Parking lot (Phase 2)</legend>
+        <p class="hint">Ideas on root causes, training, coaching or process fixes. One idea per line.</p>
+        <textarea name="parking_lot" rows="3" aria-label="Parking lot ideas"></textarea>
+      </fieldset>
+
+      </div><!-- /rest -->
+
+      <div class="actions">
+        <button class="btn btn-ghost" type="reset">Clear form</button>
+        <button class="btn btn-primary" type="submit">Submit pre-work</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ DONE ============ -->
+  <section id="view-done" hidden>
+    <div class="done">
+      <div class="tick" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+      <h1>Thank you, <span class="accent" id="done-name">your answers are in</span></h1>
+      <p class="lead" style="margin:0 auto 16px">We'll use them to prepare the process-mapping workshop. Nothing else is needed from you before then.</p>
+      <a class="back" href="#">Submit for another program →</a>
+    </div>
+  </section>
+</main>
+<footer>Onboarding PMax Project 2026 · Phase 1 · Responses are saved to the project team's Google Sheet.</footer>
+
+<script>
+/* ================= CONFIG ================= */
+const CONFIG = {
+  // Apps Script web app connected to the Program Pre-Work Google Sheet.
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzIirCnx5tVLRKgO37nMQvsmsuioW2lIdBSGeRRWpe8p9QDN3wQeuIlzQpNg9dVJO_y/exec",
+  DUE: "Wed, Dec 2, 2026, 5pm",
+  SESSION: "Wed, Dec 2, 2026",
+};
+/* ========================================== */
+
+document.querySelectorAll(".js-due").forEach(e => e.textContent = CONFIG.DUE);
+document.querySelectorAll(".js-session").forEach(e => e.textContent = CONFIG.SESSION);
+const $ = id => document.getElementById(id);
+
+// ---------- repeatable rows ----------
+// start = rows shown at first for [small, big]; max = most rows allowed
+const ROWS = {
+  step: { box: "int-steps", start: [3, 4], max: 8, html: i => `<div class="grid-table gt-step"><div class="rank">${i}</div>
+    <input type="text" name="int_step_${i}_what" ${i <= 2 ? "required" : ""} aria-label="Step ${i}: what happens" placeholder="What happens">
+    <input type="text" class="who" name="int_step_${i}_who" ${i <= 2 ? "required" : ""} aria-label="Step ${i}: who does it" placeholder="Who"></div>` },
+  assess: { box: "int-assess", start: [1, 2], max: 6, html: i => `<div class="grid-table gt-2">
+    <input type="text" name="int_assess_${i}" aria-label="Assessment ${i}" placeholder="e.g. Simulation">
+    <input type="text" name="int_assess_${i}_pass" aria-label="Pass mark for assessment ${i}" placeholder="Pass mark"></div>` },
+  criterion: { box: "pst-criteria", start: [2, 3], max: 8, html: i => `<div class="grid-table gt-2">
+    <input type="text" name="pst_criterion_${i}" ${i === 1 ? "required" : ""} aria-label="PST criterion ${i}" placeholder="Test or criterion">
+    <input type="text" name="pst_criterion_${i}_pass" ${i === 1 ? "required" : ""} aria-label="Passing score for criterion ${i}" placeholder="Passing score"></div>` },
+  milestone: { box: "ab-milestones", start: [2, 3], max: 8, html: i => `<div class="grid-table gt-ms">
+    <input type="text" name="ab_milestone_${i}" aria-label="Milestone ${i}" placeholder="Milestone or KPM">
+    <input type="text" name="ab_milestone_${i}_target" aria-label="Target for milestone ${i}" placeholder="Target">
+    <input type="text" name="ab_milestone_${i}_when" aria-label="By when for milestone ${i}" placeholder="By when"></div>` },
+  kpm: { box: "prod-kpms", start: [2, 3], max: 8, html: i => `<div class="grid-table gt-2">
+    <input type="text" name="prod_kpm_${i}" aria-label="KPM ${i}" placeholder="KPM">
+    <input type="text" name="prod_kpm_${i}_target" aria-label="Target for KPM ${i}" placeholder="Target"></div>` },
+};
+function addRow(key) {
+  const r = ROWS[key], box = $(r.box), n = box.children.length;
+  if (n >= r.max) return;
+  box.insertAdjacentHTML("beforeend", r.html(n + 1));
+  const btn = document.querySelector(`[data-add="${key}"]`);
+  if (btn) btn.hidden = n + 1 >= r.max;
+}
+function buildRows(sizeIdx) {
+  Object.entries(ROWS).forEach(([key, r]) => {
+    const box = $(r.box);
+    // keep anything already typed; only top up to the starting count
+    while (box.children.length < r.start[sizeIdx]) addRow(key);
+  });
+}
+document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => addRow(b.dataset.add)));
+
+const DATA = [
+  ["interview", "Interview & selection results"],
+  ["pst", "PST scores and results"],
+  ["ab", "Academy Bay milestones"],
+  ["prod", "First 30 days KPMs"],
+  ["attendance", "Attendance and absences"],
+  ["attrition", "Attrition and reasons"],
+];
+DATA.forEach(([k, label]) => {
+  $("data-rows").insertAdjacentHTML("beforeend", `<div class="grid-table gt-data" data-row="${k}"><div class="stage-label">${label}</div>
+    <input type="text" name="data_${k}_where" aria-label="${label}: where it's recorded" placeholder="System or file">
+    <input type="text" name="data_${k}_owner" aria-label="${label}: who owns it" placeholder="Who"></div>`);
+});
+
+// ---------- program size ----------
+function setSize(size) {
+  document.body.dataset.size = size || "";
+  $("rest").hidden = !size;
+  document.querySelectorAll(".js-time").forEach(e => e.textContent =
+    size === "small" ? "About 10 minutes" : size === "big" ? "About 15 minutes" : "About 10–15 minutes");
+  if (size) buildRows(size === "small" ? 0 : 1);
+  // clear answers to size-specific questions that no longer apply
+  document.querySelectorAll(".size-only").forEach(el => {
+    if (!el.classList.contains(size)) el.querySelectorAll("input,textarea").forEach(i => {
+      if (i.type === "checkbox") { i.checked = false; i.dispatchEvent(new Event("change")); } else i.value = "";
+    });
+  });
+}
+$("size-pills").addEventListener("change", e => {
+  setSize(e.target.dataset.size);
+  $("size-pills").querySelectorAll(".invalid").forEach(x => x.classList.remove("invalid"));
+});
+
+// ---------- toggles ----------
+function toggle(boxId, showWhenChecked, hideWhenChecked, onChange) {
+  const box = $(boxId);
+  box.addEventListener("change", () => {
+    if (showWhenChecked) $(showWhenChecked).hidden = !box.checked;
+    if (hideWhenChecked) $(hideWhenChecked).hidden = box.checked;
+    if (onChange) onChange(box.checked);
+  });
+}
+toggle("p-pst-informal", "pst-informal-how", "pst-formal");
+toggle("p-ab-none", null, "ab-fields", on => {
+  document.querySelector('[data-row="ab"]').hidden = on;
+});
+toggle("p-one-tracker", "one-tracker-fields", "data-table");
+
+// ---------- routing ----------
+function route() {
+  const v = (location.hash || "#").slice(1) === "done" ? "done" : "form";
+  $("view-form").hidden = v !== "form";
+  $("view-done").hidden = v !== "done";
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route); route();
+
+// ---------- validation + payload ----------
+const isShown = el => !el.closest("[hidden]") && el.getClientRects().length > 0;
+function validate(form) {
+  let first = null;
+  form.querySelectorAll(".invalid").forEach(e => e.classList.remove("invalid"));
+  if (!form.querySelector('input[name="program_size"]:checked')) {
+    $("size-pills").querySelectorAll("span").forEach(s => s.classList.add("invalid"));
+    first = $("size-pills");
+  }
+  form.querySelectorAll("[required]").forEach(el => {
+    if (el.type === "radio" || !isShown(el)) return;
+    if (!el.value.trim()) { el.classList.add("invalid"); first = first || el; }
+  });
+  if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+  return !first;
+}
+
+function payload(form) {
+  const data = { form: form.dataset.sheet };
+  const fd = new FormData(form);
+  for (const [k, v] of fd.entries()) {
+    if (k === "website") continue;
+    const el = form.elements[k];
+    const node = el instanceof RadioNodeList ? el[0] : el;
+    if (node && node.closest && node.closest("[hidden]")) continue; // skip hidden sections
+    const val = String(v).trim();
+    if (!val) continue;
+    if (k in data && k !== "form") data[k] = data[k] + "; " + val;
+    else data[k] = val;
+  }
+  return data;
+}
+
+const banner = $("form-banner");
+async function submit(e) {
+  e.preventDefault();
+  const form = e.target;
+  banner.className = "banner"; banner.textContent = "";
+  if (!validate(form)) return;
+  if (form.website.value) return; // bot trap
+  if (!/^https:\/\/script\.google\.com\//.test(CONFIG.SCRIPT_URL)) {
+    banner.className = "banner error";
+    banner.textContent = "This form isn't connected yet. Please let the project team know.";
+    return;
+  }
+  const btn = form.querySelector("button[type=submit]");
+  btn.disabled = true; btn.textContent = "Submitting…";
+  try {
+    const data = payload(form);
+    const res = await fetch(CONFIG.SCRIPT_URL, { method: "POST", body: JSON.stringify(data) });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || out.ok === false) throw new Error(out.error || "Request failed");
+    $("done-name").textContent = (data.name || "").split(" ")[0] || "your answers are in";
+    resetAll(); location.hash = "#done";
+  } catch (err) {
+    banner.className = "banner error";
+    banner.textContent = "Something went wrong saving your answers. Please try again in a minute. Nothing you typed was lost.";
+  } finally {
+    btn.disabled = false; btn.textContent = "Submit pre-work";
+  }
+}
+function resetAll() {
+  const form = $("form-program");
+  form.reset();
+  Object.values(ROWS).forEach(r => $(r.box).innerHTML = "");
+  document.querySelectorAll("[data-add]").forEach(b => b.hidden = false);
+  ["pst-informal-how", "one-tracker-fields"].forEach(id => $(id).hidden = true);
+  ["pst-formal", "ab-fields", "data-table"].forEach(id => $(id).hidden = false);
+  document.querySelector('[data-row="ab"]').hidden = false;
+  setSize("");
+}
+const form = $("form-program");
+form.addEventListener("input", e => e.target.classList.remove("invalid"));
+form.addEventListener("submit", submit);
+form.addEventListener("reset", e => {
+  e.preventDefault();
+  if (confirm("Clear everything you've typed?")) resetAll();
+});
+</script>
+</body>
+</html>
